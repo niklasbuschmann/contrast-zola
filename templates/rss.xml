@@ -1,0 +1,5 @@
+{% set section = section or {} -%}
+{% set pages = [{...post, "title": post.title or post.slug, "summary": ""} for post in pages] -%}
+{# RSS requires an email address for author. Our posts use display names. -#}
+{% set rss %}{% include "__zola_builtins/rss.xml" %}{% endset -%}
+{{ rss | regex_replace(pattern="<author>[^<]*</author>", rep="") | safe }}

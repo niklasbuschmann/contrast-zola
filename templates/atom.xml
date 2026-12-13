@@ -1,0 +1,5 @@
+{# Omitting summaries here keeps full posts in the feed, even with <!-- more -->. -#}
+{% set last_updated = last_updated or now() -%}
+{% set section = section or {} -%}
+{% set pages = [{...post, "title": post.title or post.slug, "summary": ""} for post in pages] -%}
+{% include "__zola_builtins/atom.xml" %}

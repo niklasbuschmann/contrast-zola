@@ -1,0 +1,13 @@
+{% extends "base.html" %}
+{% block content %}
+  <article>
+    {{<contrast.heading post={entry} date_format/>}}
+    {{ entry.content | safe }}
+  </article>
+  {% if page?.date and not extra.footer and (page.higher or page.lower) %}
+    <footer class="pagination">
+      {% if page.higher %}<a rel="prev" href="{{ page.higher.permalink }}"><small>PREVIOUS POST</small>{{ page.higher.title or page.higher.slug }}</a>{% endif %}
+      {% if page.lower %}<a rel="next" href="{{ page.lower.permalink }}"><small>NEXT POST</small>{{ page.lower.title or page.lower.slug }}</a>{% endif %}
+    </footer>
+  {% endif %}
+{% endblock %}

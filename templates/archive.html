@@ -1,0 +1,9 @@
+{% extends "base.html" %}
+{% block content %}
+  {% set blog = get_section(path="_index.md", lang=lang) %}
+  <main>
+    {{<contrast.heading post={entry} date_format/>}}
+    {{ entry.content | safe }}
+    {{<contrast.archive posts={blog.pages} date_format/>}}
+  </main>
+{% endblock %}

@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+{% block content %}
+  {% if excerpts %}
+    {% if section.content or section.title %}
+      <article>
+        {% if section.title %}{{<contrast.heading post={section} date_format/>}}{% endif %}
+        {{ section.content | safe }}
+      </article>
+    {% endif %}
+    {% for post in posts %}
+      <article>
+        {{<contrast.heading post date_format/>}}
+        {% if post.summary %}
+          {{ post.summary | safe }}
+        {% elif post.description %}
+          <p>{{ post.description }}</p>
+        {% else %}
+          <p>{{ post.content | striptags | truncate(length=280) | safe }}</p>
+        {% endif %}
+        <footer class="button"><a href="{{ post.permalink }}" aria-label="Read more about {{ post.title or post.slug }}">read more</a></footer>
+      </article>
+    {% endfor %}
+  {% else %}
+    <main>
+      {% if section.title %}{{<contrast.heading post={section} date_format/>}}{% endif %}
+      {{ section.content | safe }}
+      {{<contrast.archive posts date_format/>}}
+    </main>
+  {% endif %}
+{% endblock %}

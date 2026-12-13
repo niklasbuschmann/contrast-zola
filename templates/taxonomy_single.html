@@ -1,0 +1,8 @@
+{% extends "base.html" %}
+{% block content %}
+  <main>
+    <h1>{{ term.name }}</h1>
+    <hr>
+    {{<contrast.archive posts={paginator.pages if paginator else term.pages} date_format/>}}
+  </main>
+{% endblock %}

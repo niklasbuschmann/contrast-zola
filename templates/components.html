@@ -1,0 +1,51 @@
+{% component contrast.icon(svg, size="1em", color="currentColor") -%}
+  <svg width="{{ size }}" height="{{ size }}" color="{{ color }}" viewBox="0 0 24 24" fill="none" aria-hidden="true">{{ svg | safe }}</svg>
+{%- endcomponent %}
+
+{% component contrast.menu(items, icons) %}
+  {% for item in items %}
+    {% set url = item.url %}
+    {% if url is starting_with(pat="/") or url is starting_with(pat="@/") %}
+      {% set url = get_url(path=url, trailing_slash=url is ending_with(pat="/")) %}
+    {% endif %}
+    {% set svg = item.icon and (icons[item.icon] or icons[item.icon ~ "-fill"]) %}
+    <a href="{{ url }}" aria-label="{{ item.title }}">{% if svg %}{{<contrast.icon svg/>}}{% else %}{{ item.title }}{% endif %}</a>
+  {% endfor %}
+{% endcomponent %}
+
+{% component contrast.date(post, date_format) -%}
+  {% if post.date %}<time datetime="{{ post.date }}">{{ post.date | date(format=date_format) }}</time>{% endif %}
+{%- endcomponent %}
+
+{% component contrast.heading(post, date_format) %}
+  {% if post.extra?.hero %}
+    <header class="hero">
+      <div>
+        <h1>{{ post.title or post.slug }}</h1>
+        {% if post.description %}<p>{{ post.description }}</p>{% endif %}
+      </div>
+      <img src="{{ get_url(path=post.extra.hero) }}" alt="">
+    </header>
+    <hr>
+  {% else %}
+    <header>
+      <h1><a href="{{ post.permalink }}">{{ post.title or post.slug }}</a></h1>
+      {{<contrast.date post date_format/>}}
+    </header>
+  {% endif %}
+{% endcomponent %}
+
+{% component contrast.archive(posts, date_format) %}
+  <nav class="archive">
+    {% for post in posts %}
+      {% if not loop.first %}<hr>{% endif %}
+      <article>
+        <header>
+          <h2><a href="{{ post.permalink }}">{{ post.title or post.slug }}</a></h2>
+          {{<contrast.date post date_format/>}}
+        </header>
+        {% if post.description %}<span>{{ post.description }}</span>{% endif %}
+      </article>
+    {% endfor %}
+  </nav>
+{% endcomponent %}

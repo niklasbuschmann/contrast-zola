@@ -1,0 +1,8 @@
+{{ [{
+  "url": post.permalink | replace(from="'", to="%27") | escape_html,
+  "title": (post.title or post.slug) | escape_html,
+  "date": post.date | date(format="%Y-%m-%dT%H:%M:%S"),
+  "content": post.content | striptags | regex_replace(pattern="\\s+", rep=" ") | trim,
+  "categories": post.taxonomies.categories or [],
+  "tags": post.taxonomies.tags or []
+} for post in pages] | json_encode | safe }}

@@ -1,0 +1,20 @@
+base_url = "https://example.org"
+title = "Contrast"
+author = "Niklas Buschmann"
+description = "A minimal blog theme for Zola."
+generate_feeds = true
+feed_filenames = ["atom.xml", "rss.xml", "search.json"]
+taxonomies = [{ name = "tags" }, { name = "categories" }]
+
+[markdown.highlighting]
+theme = "github-dark"
+
+[extra]
+navigation = [
+  { title = "Archive", url = "/archive/" },
+  { title = "About", url = "/about/" },
+]
+external = [
+  { title = "GitHub", icon = "github", url = "https://github.com/niklasbuschmann/contrast" },
+  { title = "Subscribe", icon = "rss", url = "/atom.xml" },
+]

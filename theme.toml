@@ -1,0 +1,15 @@
+name = "Contrast"
+description = "A minimal blog theme with dark mode, full-text search and local KaTeX."
+license = "Unlicense"
+homepage = "https://github.com/niklasbuschmann/contrast-zola"
+min_version = "0.23.0"
+tags = ["blog", "minimal", "dark-mode", "search", "katex"]
+
+[author]
+name = "Niklas Buschmann"
+homepage = "https://niklasbuschmann.github.io/"
+
+[original]
+author = "Niklas Buschmann"
+homepage = "https://niklasbuschmann.github.io/contrast/"
+repo = "https://github.com/niklasbuschmann/contrast"
