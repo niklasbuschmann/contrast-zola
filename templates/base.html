@@ -56,15 +56,13 @@
   </header>
 
   {# The shared script binds the input even when the search link is hidden. #}
-  <dialog id="contrast-search" aria-label="Search posts"{% if search %} data-search-url="{{ get_url(path="search.json", lang=lang) }}"{% endif %}>
-    <main class="search">
-      <header>
-        {{<contrast.icon svg={icons.search} size="1.3em" color="#57f"/>}}
-        <input type="text" size="1" role="searchbox" inputmode="search" placeholder="Search" aria-label="Search posts" autofocus>
-        <a id="close" href="#" role="button" aria-label="Close search" onclick="this.closest('dialog').close(); return false">{{<contrast.icon svg={icons.cross}/>}}</a>
-      </header>
-      <div class="archive" aria-live="polite"></div>
-    </main>
+  <dialog class="search" id="contrast-search" aria-label="Search posts"{% if search %} data-search-url="{{ get_url(path="search.json", lang=lang) }}"{% endif %}>
+    <header>
+      {{<contrast.icon svg={icons.search} size="1.3em" color="#57f"/>}}
+      <input type="text" size="1" role="searchbox" inputmode="search" placeholder="Search" aria-label="Search posts" autofocus>
+      <a id="close" href="#" role="button" aria-label="Close search" onclick="this.closest('dialog').close(); return false">{{<contrast.icon svg={icons.cross}/>}}</a>
+    </header>
+    <main class="archive" aria-live="polite"></main>
   </dialog>
   {% if search %}
   <script>

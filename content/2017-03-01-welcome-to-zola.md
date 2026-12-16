@@ -28,7 +28,7 @@ This paragraph appears on the home page.
 The rest of the article starts here.
 ```
 
-Use the [Markdown examples](@/2017-02-01-markdown-examples/index.md) to try a table or a blockquote. The [advanced examples](@/2017-01-01-advanced-examples/index.md) show how to include equations, images and highlighted code.
+The [Markdown examples](@/2017-02-01-markdown-examples/index.md) show tables, blockquotes, equations, images and highlighted code.
 
 ## Publishing
 

@@ -96,7 +96,7 @@ Zola builds full-text Atom and RSS feeds and a search index from the same dated 
 
 The color toggle and search use [the same script as contrast-hugo](https://github.com/niklasbuschmann/contrast-hugo/blob/18e38fa4051c58e806dcfab73f8d1230411b5408/static/utils.js). Search loads the index on first use and matches titles, text, tags and categories. The template keeps the index for the current page so sites sharing a domain can use separate indexes.
 
-To use tags or categories, add `taxonomies = [{ name = "tags" }, { name = "categories" }]` at the top level of `zola.toml`. See the [example post](content/2017-01-01-advanced-examples/index.md) for the front matter.
+To use tags or categories, add `taxonomies = [{ name = "tags" }, { name = "categories" }]` at the top level of `zola.toml`. See the [example post](content/2017-02-01-markdown-examples/index.md) for the front matter.
 
 ## Math
 
